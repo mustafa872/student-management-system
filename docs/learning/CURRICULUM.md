@@ -88,7 +88,33 @@ Container/Services، Jobs/Queues، Events، Cache، Scheduling، نشر ومرا
 
 ## نقطة التوقف الحالية
 
-`Policy::before()`، وخصوصاً الجمع بين `is_admin` و`is_blocked`، وملاحظة أن الـ Method المطابقة للـ Ability يجب أن تكون موجودة حتى يعمل `Policy::before()`، وتغطية الصفحة نفسها وطلبات الإرسال. ارجع إلى `progress.md` لنقاط الإغلاق الدقيقة. لا تغير نسبة تقييمك السابق بأثر رجعي.
+**الغرفة 14 — Query Builder: تذكير ومراجعة.**
+
+الغرفة 12 Authorization مكتملة بالكامل، والغرفة 13 File Storage مكتملة. الغرفة 15 Automated Testing متجاوزة بطلب المستخدم ولا نعيد فتحها. بعد إتمام مراجعة Query Builder ننتقل إلى الغرفة 16 API & JSON.
+
+لا تُعد `Policy::before()` نقطة توقف حالية؛ موضوع Authorization مغلق بالكامل وفق تأكيد المتعلم بتاريخ 2026-12-11.
+
+## خريطة الغرف التعليمية المعتمدة
+
+| الغرفة | الموضوع | الحالة |
+|---:|---|---|
+| 01–11 | PHP، MySQL، PDO، أساسيات Laravel وبناء المشروع | ✅ مكتملة |
+| 12 | Authorization — Policies / Gates | ✅ مكتملة بالكامل |
+| 13 | File Storage | ✅ مكتملة |
+| 14 | Query Builder | 📘 تذكير ومراجعة قبل الانتقال |
+| 15 | Automated Testing | ⏭️ متجاوزة بطلب المستخدم — لا نعيد فتحها |
+| 16 | API & JSON | ⬜ لم نبدأ |
+| 17 | Service Container & Dependency Injection | ⬜ لم نبدأ كغرفة تعليمية متكاملة |
+| 18 | Events & Listeners | ⬜ لم ندرسها كغرفة مستقلة |
+| 19 | Jobs & Queues | ⬜ لم نبدأ |
+| 20 | Notifications & Mail | ⬜ لم نبدأ |
+
+قواعد اعتماد الحالة:
+- لا نعتبر الغرفة مكتملة لمجرد وجود كود متعلق بها في المشروع.
+- المراجعة النظرية القصيرة لا تعني إكمال غرفة تعليمية أو تطبيقها.
+- لا نعيد الغرف المكتملة، ولا نعيد فتح Automated Testing.
+- في كل غرفة جديدة: شرح المفهوم وسبب استخدامه ومكوناته وعلاقته بما سبق، ثم تطبيق عملي يكتبه المتعلم، ثم أسئلة وتقييم.
+- نقطة الاستئناف الرسمية: **الغرفة 14 — Query Builder: تذكير ومراجعة**.
 
 ## يومية الدرس — قالب قابل للنسخ
 
@@ -106,9 +132,14 @@ Container/Services، Jobs/Queues، Events، Cache، Scheduling، نشر ومرا
 ```
 
 
-## تحديث متابعة — 2026-12-11
+## تحديث متابعة وتصحيح حالة التعلم — 2026-12-11
 
-- تمت مراجعة سريعة تذكيرية لمفاهيم **Service Providers**: دور المزود، `register()`، `boot()`، وربط الخدمات عبر Service Container باستخدام `bind()` و`singleton()`. هذه مراجعة مختصرة وليست دليلاً كافياً لإغلاق الفصل 25؛ يبقى الفصل ⬜ حتى تنفيذ تطبيق وقياس الفهم.
-- بدأنا تمهيداً أولياً لـ **Events & Listeners** ثم أوقفنا التقدم بعد الرجوع إلى سجل المنهج. وجود `StudentCreated` وListeners وNotification في المستودع يعني أنها مطبقة في الكود، لا أنها دُرست وأُتقنت؛ يبقى الفصل 28 ⬜.
-- لا تغيير على نقطة المنهج الرسمية: استئناف `StudentPolicy::before()` وإغلاق أولوية `is_blocked` و`is_admin` أولاً، وفق `progress.md`.
-- تذكير: لا نعيد فتح درس Automated Testing؛ المستخدم طلب تجاوزه.
+- أكد المتعلم أن الغرفة 12 Authorization مكتملة بالكامل، ولا توجد مراجعات متقدمة متبقية. لذلك لا تُعد `Policy::before()` نقطة توقف حالية.
+- الغرفة 13 File Storage مكتملة.
+- الغرفة 14 Query Builder تحتاج تذكيراً ومراجعة للمعلومات السابقة، لا إعادة الدرس من الصفر مباشرةً.
+- الغرفة 15 Automated Testing متجاوزة بطلب المتعلم، ولا نعيد فتحها.
+- الغرفة 16 API & JSON لم تبدأ.
+- الغرفة 17 Service Container & Dependency Injection لم تبدأ كغرفة تعليمية متكاملة. حصلت مراجعة قصيرة لـ Service Providers بنتيجة 9/10، لكنها لا تعني إكمال الغرفة أو إتقان تطبيقاتها. ما زال مطلوباً تناول Service Container وDependency Injection وService Providers و`register()` و`boot()` و`bind()` و`singleton()` وربط Interface بالـ Implementation.
+- الغرفة 18 Events & Listeners لم تُدرس كغرفة مستقلة؛ وجود `StudentCreated` وListeners وNotification في المستودع لا يثبت إتقانها.
+- الغرفتان 19 Jobs & Queues و20 Notifications & Mail لم تبدآ كغرفتين تعليميتين.
+- **نقطة الاستئناف الرسمية: الغرفة 14 — Query Builder: تذكير ومراجعة.**
