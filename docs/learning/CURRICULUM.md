@@ -88,7 +88,7 @@ Container/Services، Jobs/Queues، Events، Cache، Scheduling، نشر ومرا
 
 ## نقطة التوقف الحالية
 
-**الغرفة 14 — Query Builder: تذكير ومراجعة.**
+**الغرفة 16 — API & JSON: لم تبدأ؛ الغرفة 14 Query Builder مكتملة بتاريخ 2026-12-12.**
 
 الغرفة 12 Authorization مكتملة بالكامل، والغرفة 13 File Storage مكتملة. الغرفة 15 Automated Testing متجاوزة بطلب المستخدم ولا نعيد فتحها. بعد إتمام مراجعة Query Builder ننتقل إلى الغرفة 16 API & JSON.
 
@@ -101,7 +101,7 @@ Container/Services، Jobs/Queues، Events، Cache، Scheduling، نشر ومرا
 | 01–11 | PHP، MySQL، PDO، أساسيات Laravel وبناء المشروع | ✅ مكتملة |
 | 12 | Authorization — Policies / Gates | ✅ مكتملة بالكامل |
 | 13 | File Storage | ✅ مكتملة |
-| 14 | Query Builder | 📘 تذكير ومراجعة قبل الانتقال |
+| 14 | Query Builder | ✅ مكتملة بتاريخ 2026-12-12 |
 | 15 | Automated Testing | ⏭️ متجاوزة بطلب المستخدم — لا نعيد فتحها |
 | 16 | API & JSON | ⬜ لم نبدأ |
 | 17 | Service Container & Dependency Injection | ⬜ لم نبدأ كغرفة تعليمية متكاملة |
@@ -114,7 +114,7 @@ Container/Services، Jobs/Queues، Events، Cache، Scheduling، نشر ومرا
 - المراجعة النظرية القصيرة لا تعني إكمال غرفة تعليمية أو تطبيقها.
 - لا نعيد الغرف المكتملة، ولا نعيد فتح Automated Testing.
 - في كل غرفة جديدة: شرح المفهوم وسبب استخدامه ومكوناته وعلاقته بما سبق، ثم تطبيق عملي يكتبه المتعلم، ثم أسئلة وتقييم.
-- نقطة الاستئناف الرسمية: **الغرفة 14 — Query Builder: تذكير ومراجعة**.
+- نقطة الاستئناف الرسمية: **الغرفة 16 — API & JSON**.
 
 ## يومية الدرس — قالب قابل للنسخ
 
@@ -143,3 +143,13 @@ Container/Services، Jobs/Queues، Events، Cache، Scheduling، نشر ومرا
 - الغرفة 18 Events & Listeners لم تُدرس كغرفة مستقلة؛ وجود `StudentCreated` وListeners وNotification في المستودع لا يثبت إتقانها.
 - الغرفتان 19 Jobs & Queues و20 Notifications & Mail لم تبدآ كغرفتين تعليميتين.
 - **نقطة الاستئناف الرسمية: الغرفة 14 — Query Builder: تذكير ومراجعة.**
+
+
+## إغلاق الغرفة 14 — Query Builder — 2026-12-12
+
+- أُغلقت مراجعة Query Builder بعد تغطية شروط القراءة والفلترة، `whereIn()` و`whereBetween()`، `groupBy()` و`having()`، دوال التجميع، `clone`، و`DB::transaction()` مع `COMMIT` و`ROLLBACK`.
+- التطبيق العملي شمل استعلام الطلاب التابعين للمستخدم الحالي، وإحصائيات حسب المرحلة والعمر، وتجميع المراحل ومتوسط الأعمار.
+- الاختبار الختامي: **6/6**.
+- الحالة: **✅ مكتملة**.
+- الغرفة 15 Automated Testing تبقى متجاوزة بطلب المتعلم.
+- **نقطة الاستئناف التالية: الغرفة 16 — API & JSON**.
