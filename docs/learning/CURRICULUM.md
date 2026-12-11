@@ -104,3 +104,11 @@ Container/Services، Jobs/Queues، Events، Cache، Scheduling، نشر ومرا
 - الحالة: 🟡 / ✅
 - المرجع المرتبط: MASTER-REFERENCE.md#chxx
 ```
+
+
+## تحديث متابعة — 2026-12-11
+
+- تمت مراجعة سريعة تذكيرية لمفاهيم **Service Providers**: دور المزود، `register()`، `boot()`، وربط الخدمات عبر Service Container باستخدام `bind()` و`singleton()`. هذه مراجعة مختصرة وليست دليلاً كافياً لإغلاق الفصل 25؛ يبقى الفصل ⬜ حتى تنفيذ تطبيق وقياس الفهم.
+- بدأنا تمهيداً أولياً لـ **Events & Listeners** ثم أوقفنا التقدم بعد الرجوع إلى سجل المنهج. وجود `StudentCreated` وListeners وNotification في المستودع يعني أنها مطبقة في الكود، لا أنها دُرست وأُتقنت؛ يبقى الفصل 28 ⬜.
+- لا تغيير على نقطة المنهج الرسمية: استئناف `StudentPolicy::before()` وإغلاق أولوية `is_blocked` و`is_admin` أولاً، وفق `progress.md`.
+- تذكير: لا نعيد فتح درس Automated Testing؛ المستخدم طلب تجاوزه.
