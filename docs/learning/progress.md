@@ -1,3 +1,30 @@
+**آخر تحديث:** 2026-12-11  
+**المشروع الجاري:** Student Management System — Laravel 12  
+**نقطة الاستئناف الرسمية:** الغرفة 14 — Query Builder (تذكير ومراجعة).
+
+**حالة الغرف التعليمية:**
+
+| الغرفة | الموضوع                 | الحالة                    |
+| -----: | ----------------------- | ------------------------- |
+|  01–11 | الأساسيات وبناء المشروع | ✅ مكتملة                 |
+|     12 | Authorization           | ✅ مكتملة بالكامل         |
+|     13 | File Storage            | ✅ مكتملة                 |
+|     14 | Query Builder           | 📘 تذكير ومراجعة          |
+|     15 | Automated Testing       | ⏭️ متجاوزة بطلب المستخدم  |
+|     16 | API & JSON              | ⬜ لم نبدأ                |
+|     17 | Service Container & DI  | ⬜ لم نبدأ كغرفة متكاملة  |
+|     18 | Events & Listeners      | ⬜ لم ندرسها كغرفة مستقلة |
+|     19 | Jobs & Queues           | ⬜ لم نبدأ                |
+|     20 | Notifications & Mail    | ⬜ لم نبدأ                |
+
+**قواعد التقدم:**
+
+- لا نعيد الغرف المكتملة.
+- لا نعيد فتح Automated Testing.
+- وجود الكود في المشروع لا يثبت إتقان المفهوم.
+- المراجعة النظرية لا تعني إكمال التطبيق العملي.
+- المستخدم يكتب الكود بنفسه، ثم نراجعه ونختبر فهمه.
+
 # 📈 سجل التقدم الدراسي — PHP / Laravel
 
 **آخر تحديث:** 2026-10-31 | **الإصدار:** 1.0.0  
@@ -15,57 +42,57 @@
 
 ## 1) مرحلة PHP
 
-| المهارة | الحالة | الدليل/ملاحظة |
-|---|---|---|
-| المتغيرات وأنواع البيانات و`echo` و`var_dump` | ✅ | أول تدريبات تموز 2026 |
-| المقارنات `==` و`===` والشروط | ✅ | تكررت بالـ Policies |
-| Loops وArrays و`foreach` | ✅ | عرض بيانات |
-| Functions وParameters و`return` | 📘 | مدروسة؛ يحتاج تثبيت كتابة دوال من الصفر |
-| `$_GET`, `$_POST`, `$_SERVER` | ✅ | Forms في PHP |
-| `isset()`, `empty()`, Validation | ✅ | إنشاء/تحرير مستخدم |
-| Sessions وLogin/Logout في PHP | 📘 | مدروسة بالمشروع القديم |
-| OOP عميق: inheritance / interfaces / traits | ⏳ | Trait لُمس في Laravel فقط |
+| المهارة                                       | الحالة | الدليل/ملاحظة                           |
+| --------------------------------------------- | ------ | --------------------------------------- |
+| المتغيرات وأنواع البيانات و`echo` و`var_dump` | ✅     | أول تدريبات تموز 2026                   |
+| المقارنات `==` و`===` والشروط                 | ✅     | تكررت بالـ Policies                     |
+| Loops وArrays و`foreach`                      | ✅     | عرض بيانات                              |
+| Functions وParameters و`return`               | 📘     | مدروسة؛ يحتاج تثبيت كتابة دوال من الصفر |
+| `$_GET`, `$_POST`, `$_SERVER`                 | ✅     | Forms في PHP                            |
+| `isset()`, `empty()`, Validation              | ✅     | إنشاء/تحرير مستخدم                      |
+| Sessions وLogin/Logout في PHP                 | 📘     | مدروسة بالمشروع القديم                  |
+| OOP عميق: inheritance / interfaces / traits   | ⏳     | Trait لُمس في Laravel فقط               |
 
 ## 2) مرحلة MySQL / PDO
 
-| المهارة | الحالة | الدليل/ملاحظة |
-|---|---|---|
-| الاتصال MySQL عبر PDO | ✅ | `Connected Successfully` ومشروع User Management |
-| `SELECT` / `fetch()` / `fetchAll()` | ✅ | استرجاع السجلات |
-| `prepare()` و`execute()` | ✅ | SQL مع متغيرات |
-| `INSERT/UPDATE/DELETE` وCRUD | ✅ | المشروع القديم |
-| فهم Primary/Foreign/Unique Keys | 📘 | استخدمت عملياً؛ قيود DB تحتاج تعزيز |
-| JOINs المتقدمة وTransactions | ⏳ | لم تثبت مراجعة شاملة |
+| المهارة                             | الحالة | الدليل/ملاحظة                                   |
+| ----------------------------------- | ------ | ----------------------------------------------- |
+| الاتصال MySQL عبر PDO               | ✅     | `Connected Successfully` ومشروع User Management |
+| `SELECT` / `fetch()` / `fetchAll()` | ✅     | استرجاع السجلات                                 |
+| `prepare()` و`execute()`            | ✅     | SQL مع متغيرات                                  |
+| `INSERT/UPDATE/DELETE` وCRUD        | ✅     | المشروع القديم                                  |
+| فهم Primary/Foreign/Unique Keys     | 📘     | استخدمت عملياً؛ قيود DB تحتاج تعزيز             |
+| JOINs المتقدمة وTransactions        | ⏳     | لم تثبت مراجعة شاملة                            |
 
 ## 3) مرحلة Laravel
 
-| الدرس | الحالة | آخر دليل عملي |
-|---|---|---|
-| Composer وArtisan وبيئة Laravel 12 | ✅ | إنشاء وتشغيل المشروع |
-| MVC وهيكل الملفات | ✅ | Model, Controller, Views |
-| Routes/Resource Routes | ✅ | `Route::resource('students', ...)` |
-| HTTP/Request وCSRF | ✅ | Forms |
-| Blade و`old()`, `@error`, `@csrf` | ✅ | نماذج الطالب |
-| `view()` مقابل `redirect()->route()` | ✅ | PRG بعد `store` |
-| Validation وunique/in/nullable | ✅ | قواعد `store` و`update` |
-| Migrations وModels و`$fillable` | ✅ | students + علاقات |
-| Eloquent/CRUD | ✅ | StudentController |
-| Pagination وQuery Builder Search | ✅/📘 | pagination مؤكد؛ تفاصيل Search تحتاج مطابقة الملف |
-| File Upload, Public Disk, Image Cleanup | ✅ | `store`, `update`, `destroy` |
-| علاقات Card/Book/User/Course | ✅ | أربع علاقات للـ Student |
-| `with()`, `load()` وN+1 | ✅/📘 | استخدام `with('card')` و`load([...])` |
-| `sync()` للدورات | ✅ | داخل `update()` |
-| Authentication (`auth`, Login) | ✅ | مجموعة Routes محمية |
-| `user_id` Ownership | ✅ | `Auth::id()` عند الإنشاء |
-| Policy `update/delete` | ✅ | اختبار المالك وغير المالك |
-| `$this->authorize()` + 403 | ✅ | حماية Controller |
-| `@can` والفرق بين UI/Server | ✅ | مناقشة وتمارين |
-| `Gate::forUser()->allows()` | ✅ | user 1 مقابل user 2 |
-| Policy `viewAny/view/create` | ✅ | موثقة بالكود |
-| `Policy::before()` (true/false/null) | 🟡 | الفكرة الأساسية فُهمت؛ نكمل أولوية admin/blocked |
-| Tests الآلية Feature/Unit | ⏳ | بعد إغلاق محور الصلاحيات |
-| Form Requests/Policies المتقدمة/Roles | ⏳ | حسب الخطة |
-| REST APIs / Deployment | ⏳ | لاحقاً |
+| الدرس                                   | الحالة | آخر دليل عملي                                     |
+| --------------------------------------- | ------ | ------------------------------------------------- |
+| Composer وArtisan وبيئة Laravel 12      | ✅     | إنشاء وتشغيل المشروع                              |
+| MVC وهيكل الملفات                       | ✅     | Model, Controller, Views                          |
+| Routes/Resource Routes                  | ✅     | `Route::resource('students', ...)`                |
+| HTTP/Request وCSRF                      | ✅     | Forms                                             |
+| Blade و`old()`, `@error`, `@csrf`       | ✅     | نماذج الطالب                                      |
+| `view()` مقابل `redirect()->route()`    | ✅     | PRG بعد `store`                                   |
+| Validation وunique/in/nullable          | ✅     | قواعد `store` و`update`                           |
+| Migrations وModels و`$fillable`         | ✅     | students + علاقات                                 |
+| Eloquent/CRUD                           | ✅     | StudentController                                 |
+| Pagination وQuery Builder Search        | ✅/📘  | pagination مؤكد؛ تفاصيل Search تحتاج مطابقة الملف |
+| File Upload, Public Disk, Image Cleanup | ✅     | `store`, `update`, `destroy`                      |
+| علاقات Card/Book/User/Course            | ✅     | أربع علاقات للـ Student                           |
+| `with()`, `load()` وN+1                 | ✅/📘  | استخدام `with('card')` و`load([...])`             |
+| `sync()` للدورات                        | ✅     | داخل `update()`                                   |
+| Authentication (`auth`, Login)          | ✅     | مجموعة Routes محمية                               |
+| `user_id` Ownership                     | ✅     | `Auth::id()` عند الإنشاء                          |
+| Policy `update/delete`                  | ✅     | اختبار المالك وغير المالك                         |
+| `$this->authorize()` + 403              | ✅     | حماية Controller                                  |
+| `@can` والفرق بين UI/Server             | ✅     | مناقشة وتمارين                                    |
+| `Gate::forUser()->allows()`             | ✅     | user 1 مقابل user 2                               |
+| Policy `viewAny/view/create`            | ✅     | موثقة بالكود                                      |
+| `Policy::before()` (true/false/null)    | 🟡     | الفكرة الأساسية فُهمت؛ نكمل أولوية admin/blocked  |
+| Tests الآلية Feature/Unit               | ⏳     | بعد إغلاق محور الصلاحيات                          |
+| Form Requests/Policies المتقدمة/Roles   | ⏳     | حسب الخطة                                         |
+| REST APIs / Deployment                  | ⏳     | لاحقاً                                            |
 
 ## 4) نتيجة مراجعة سابقة
 
@@ -107,20 +134,111 @@
 
 ## 8) محطات تاريخية
 
-| التاريخ | الدليل |
-|---|---|
-| 2026-07-05 | PHP fundamentals وPDO |
-| 2026-07-06 | User Management CRUD والانتقال إلى Laravel |
-| 2026-07-09 | Migration + Student Model |
-| 2026-07-15 | Resource Forms وValidation للـ Stage |
-| 2026-07-20 | CRUD وImages |
-| 2026-09-21 | `user_id` وPolicy الملكية |
-| 2026-09-26 | Owner/non-owner و`authorize()` |
-| 2026-10-24 → 30 | اختبارات Policies؛ تقييم 20/24 |
-| 2026-10-31 | شرح `before()`؛ شرطا blocked/admin قيد الإغلاق |
+| التاريخ         | الدليل                                         |
+| --------------- | ---------------------------------------------- |
+| 2026-07-05      | PHP fundamentals وPDO                          |
+| 2026-07-06      | User Management CRUD والانتقال إلى Laravel     |
+| 2026-07-09      | Migration + Student Model                      |
+| 2026-07-15      | Resource Forms وValidation للـ Stage           |
+| 2026-07-20      | CRUD وImages                                   |
+| 2026-09-21      | `user_id` وPolicy الملكية                      |
+| 2026-09-26      | Owner/non-owner و`authorize()`                 |
+| 2026-10-24 → 30 | اختبارات Policies؛ تقييم 20/24                 |
+| 2026-10-31      | شرح `before()`؛ شرطا blocked/admin قيد الإغلاق |
 
 ## 9) سجل دخول الدرس الجديد
 
 | التاريخ | الموضوع | التطبيق المستقل | نتيجة المراجعة | الحالة | الملفات المحدثة |
-|---|---|---|---|---|---|
-| — | — | — | — | — | — |
+| ------- | ------- | --------------- | -------------- | ------ | --------------- |
+| —       | —       | —               | —              | —      | —               |
+
+## 10) تحديث حالة الغرف — 2026-12-11
+
+### الغرفة 12 — Authorization
+
+<badge color="success">مكتملة بالكامل</badge>
+
+- Policies وGates والصلاحيات.
+- لا توجد مراجعات متقدمة متبقية.
+- لا نعيد فتح الغرفة.
+
+### الغرفة 13 — File Storage
+
+<badge color="success">مكتملة</badge>
+
+- رفع الملفات والصور والتخزين.
+- لا نعيد الغرفة من البداية.
+
+### الغرفة 14 — Query Builder
+
+<badge color="info">تذكير ومراجعة</badge>
+
+المطلوب:
+
+1. استرجاع المفاهيم التي سبق شرحها.
+2. مراجعة أمثلة Query Builder.
+3. اختبار القدرة على قراءة الاستعلام وتوقع نتيجته.
+4. تحديد النواقص فقط، دون إعادة الدرس من الصفر بلا سبب.
+5. إغلاق المراجعة قبل الانتقال إلى الغرفة التالية.
+
+### الغرفة 15 — Automated Testing
+
+<badge color="warning">متجاوزة بطلب المستخدم</badge>
+
+- لا نعيد فتحها كغرفة تعليمية.
+- وجود اختبارات في المشروع أو تشغيلها لا يعني أننا سنعيد شرح هذا الموضوع.
+
+### الغرفة 16 — API & JSON
+
+⬜ لم نبدأ أي دراسة أو تطبيق تعليمي.
+
+### الغرفة 17 — Service Container & Dependency Injection
+
+⬜ لم نبدأ الغرفة كدرس متكامل.
+
+**مراجعة قصيرة بتاريخ 2026-12-11:**
+
+- تمت مراجعة Service Providers.
+- نتيجة الاختبار: 9/10.
+- المراجعة لا تعني إتقان الغرفة أو إغلاق تطبيقاتها.
+
+**المفاهيم المطلوب تناولها:**
+
+- Service Container.
+- Dependency Injection.
+- Service Providers.
+- `register()` و`boot()`.
+- `bind()` و`singleton()`.
+- ربط Interface بالـ Implementation.
+
+### الغرفة 18 — Events & Listeners
+
+⬜ لم ندرسها كغرفة تعليمية مستقلة.
+
+يوجد في المشروع:
+
+- `StudentCreated`
+- `LogStudentCreation`
+- `NotifyAdmin`
+
+هذه التطبيقات لا تُعتبر دليلاً على إتقان الموضوع.
+
+### الغرفة 19 — Jobs & Queues
+
+⬜ لم نبدأها.
+
+### الغرفة 20 — Notifications & Mail
+
+⬜ لم ننجز دراسة أو تطبيقاً تعليمياً.
+
+---
+
+## 11) نقطة الاستئناف الرسمية
+
+**الغرفة 14 — Query Builder: تذكير ومراجعة.**
+
+بعد إتمامها ننتقل إلى الغرفة 16 API & JSON، مع احترام ترتيب المنهج.
+
+لا نرجع إلى `Policy::before()`؛ الغرفة 12 مكتملة بالكامل.
+
+لا نفتح Automated Testing مجدداً.

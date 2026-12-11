@@ -90,12 +90,12 @@ class ProfileController extends Controller
                     'user_id' => $recipient->id,
                 ]);
 
+            // Logout may save a new remember token, so it must precede deletion.
+            Auth::logout();
+
             // Delete the original user only after transferring students.
             $user->delete();
         });
-
-        // Log out after the database transaction succeeds.
-        Auth::logout();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();

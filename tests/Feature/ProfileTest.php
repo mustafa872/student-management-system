@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Student;
 use App\Models\User;
 
 test('profile page is displayed', function () {
@@ -51,12 +52,21 @@ test('email verification status is unchanged when the email address is unchanged
 });
 
 
+
 test('user can delete their account', function () {
     $user = User::factory()->create();
     $recipient = User::factory()->create();
+    $student = Student::create([
+        'name' => 'Transferred Student',
+        'email' => 'transferred@example.com',
+        'age' => 20,
+        'stage' => 'First',
+        'user_id' => $user->id,
+    ]);
 
     $response = $this
         ->actingAs($user)
+        ->from('/profile')
         ->delete('/profile', [
             'password' => 'password',
             'transfer_to_user_id' => $recipient->id,
@@ -64,18 +74,21 @@ test('user can delete their account', function () {
 
     $response
         ->assertSessionHasNoErrors()
+        ->assertSessionHasNoErrors([], 'userDeletion')
         ->assertRedirect('/');
-
 
     $this->assertDatabaseMissing('users', [
         'id' => $user->id,
     ]);
 
     $this->assertGuest();
-
-    $this->assertNull($user->fresh());
     $this->assertNotNull($recipient->fresh());
+    $this->assertDatabaseHas('students', [
+        'id' => $student->id,
+        'user_id' => $recipient->id,
+    ]);
 });
+
 
 
 test('correct password must be provided to delete account', function () {

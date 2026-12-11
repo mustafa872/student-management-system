@@ -1,8 +1,11 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StudentController;
+use App\Services\StudentStatisticsService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -16,25 +19,38 @@ Route::get('/', function () {
 
 /*
 |--------------------------------------------------------------------------
-| Dashboard
+| User Dashboard
 |--------------------------------------------------------------------------
 */
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})
-    ->middleware(['auth', 'verified', 'not.blocked'])
-    ->name('dashboard');
+Route::get('/dashboard', function (StudentStatisticsService $statistics) {
+    return view('dashboard', [
+        'totalStudents' => $statistics->getTotalStudents(),
+        'firstStageStudents' => $statistics->getFirstStageStudents(),
+    ]);
+})->middleware(['auth', 'verified', 'not.blocked'])->name('dashboard');
 
 /*
 |--------------------------------------------------------------------------
-| Authenticated Routes
+| Admin Routes
+|--------------------------------------------------------------------------
+*/
+
+Route::prefix('admin')
+    ->name('admin.')
+    ->middleware(['auth', 'not.blocked', 'admin'])
+    ->group(function () {
+        Route::get('/dashboard', [AdminDashboardController::class, 'index'])
+            ->name('dashboard');
+    });
+
+/*
+|--------------------------------------------------------------------------
+| Profile, Students, and Notifications
 |--------------------------------------------------------------------------
 */
 
 Route::middleware(['auth', 'not.blocked'])->group(function () {
-
-    // Profile Routes
     Route::get('/profile', [ProfileController::class, 'edit'])
         ->name('profile.edit');
 
@@ -44,10 +60,9 @@ Route::middleware(['auth', 'not.blocked'])->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
 
-    // Student Management Routes
     Route::resource('students', StudentController::class);
-    Route::post('/notifications/{notification}/read', function (string $notification) {
 
+    Route::post('/notifications/{notification}/read', function (string $notification) {
         abort_unless(auth()->user()->is_admin, 403);
 
         $notification = auth()->user()

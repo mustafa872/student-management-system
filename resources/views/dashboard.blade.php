@@ -16,6 +16,54 @@
 </div>
 
 {{-- Statistics --}}
+
+{{-- Student Statistics --}}
+<div class="row g-3 mb-4">
+
+    <div class="col-12 col-md-6">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+
+                <div>
+                    <div class="muted mb-2">إجمالي الطلاب</div>
+
+                    <h2 class="fw-bold mb-0">
+                        {{ $totalStudents }}
+                    </h2>
+                </div>
+
+                <div class="stat-icon"
+                     style="background:#EEF2FF;color:#4F46E5">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-6">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+
+                <div>
+                    <div class="muted mb-2">طلاب المرحلة الأولى</div>
+
+                    <h2 class="fw-bold mb-0">
+                        {{ $firstStageStudents }}
+                    </h2>
+                </div>
+
+                <div class="stat-icon"
+                     style="background:#ECFDF5;color:#10B981">
+                    <i class="bi bi-mortarboard-fill"></i>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
 <div class="row g-3 mb-4">
 
     <div class="col-12 col-md-6 col-xl-4">
