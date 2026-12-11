@@ -30,15 +30,15 @@
 
 ### خريطة زمنية مبنية على سجلات متاحة
 
-| الفترة            | ماذا أخذنا                                                                                                     | درجة الدليل             |
-| ----------------- | -------------------------------------------------------------------------------------------------------------- | ----------------------- |
-| 5–6 تموز 2026     | أساسيات PHP، المتغيرات، الشروط، loops، arrays، functions، GET/POST، sessions، MySQL/PDO ومشروع User Management | ✅/📘 وفق ملخصات الدروس |
-| 6–9 تموز          | PDO وعمليات CRUD، الانتقال لـ Laravel، routes، controllers، Blade، `Request`، CSRF وvalidation                 | ✅                      |
-| 9–15 تموز         | Laravel migrations، Models، `$fillable`، Eloquent، Student resource، `index/create/store`، قواعد التحقق        | ✅                      |
-| نحو 20 تموز       | Student CRUD، البحث، pagination، رفع صورة الطالب، حذف الصور، العلاقات كمرحلة لاحقة                             | ✅                      |
-| أيلول             | علاقات Card/Book/Course/User، `user_id`، عرض منشئ السجل، StudentPolicy وملكية السجلات                          | ✅                      |
-| 24–30 تشرين الأول | تطبيق Policies داخل Controller، اختبارات Tinker و`Gate::forUser`، `@can`، 403، أسئلة صلاحيات متقدمة            | ✅                      |
-| 31 تشرين الأول    | `Policy::before()` والقيم الثلاث وترتيب `admin` و`blocked`                                                     | 🟡 مراجعة قيد الإغلاق   |
+| الفترة | ماذا أخذنا | درجة الدليل |
+|---|---|---|
+| 5–6 تموز 2026 | أساسيات PHP، المتغيرات، الشروط، loops، arrays، functions، GET/POST، sessions، MySQL/PDO ومشروع User Management | ✅/📘 وفق ملخصات الدروس |
+| 6–9 تموز | PDO وعمليات CRUD، الانتقال لـ Laravel، routes، controllers، Blade، `Request`، CSRF وvalidation | ✅ |
+| 9–15 تموز | Laravel migrations، Models، `$fillable`، Eloquent، Student resource، `index/create/store`، قواعد التحقق | ✅ |
+| نحو 20 تموز | Student CRUD، البحث، pagination، رفع صورة الطالب، حذف الصور، العلاقات كمرحلة لاحقة | ✅ |
+| أيلول | علاقات Card/Book/Course/User، `user_id`، عرض منشئ السجل، StudentPolicy وملكية السجلات | ✅ |
+| 24–30 تشرين الأول | تطبيق Policies داخل Controller، اختبارات Tinker و`Gate::forUser`، `@can`، 403، أسئلة صلاحيات متقدمة | ✅ |
+| 31 تشرين الأول | `Policy::before()` والقيم الثلاث وترتيب `admin` و`blocked` | 🟡 مراجعة قيد الإغلاق |
 
 ### مستوى التقدم بلا مبالغة
 
@@ -208,12 +208,12 @@ $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
 ### 4.4 CRUD — الأربع عمليات
 
-| الحرف | المعنى | SQL    | Laravel المقابل                     |
-| ----- | ------ | ------ | ----------------------------------- |
-| C     | Create | INSERT | `Student::create(...)`              |
-| R     | Read   | SELECT | `Student::all()`, `find()`          |
-| U     | Update | UPDATE | `$student->update(...)` أو `save()` |
-| D     | Delete | DELETE | `$student->delete()`                |
+| الحرف | المعنى | SQL | Laravel المقابل |
+|---|---|---|---|
+| C | Create | INSERT | `Student::create(...)` |
+| R | Read | SELECT | `Student::all()`, `find()` |
+| U | Update | UPDATE | `$student->update(...)` أو `save()` |
+| D | Delete | DELETE | `$student->delete()` |
 
 **المشروع الأول** كان User Management System بملفات مثل: `config.php`, `users.php`, `add-user.php`, `edit-user.php`, `delete-user.php`, `login.php`, `logout.php`, `dashboard.php`. هذه مرحلة مختلفة عن مشروع Laravel الحالي.
 
@@ -294,15 +294,15 @@ Route::middleware('auth')->group(function () {
 
 `Route::resource('students', StudentController::class)` ينشئ سبعة إجراءات ومساراتها:
 
-| HTTP      | URL                        | Method    | الدور         |
-| --------- | -------------------------- | --------- | ------------- |
-| GET       | `/students`                | `index`   | قائمة الطلاب  |
-| GET       | `/students/create`         | `create`  | صفحة الإضافة  |
-| POST      | `/students`                | `store`   | حفظ طالب جديد |
-| GET       | `/students/{student}`      | `show`    | تفاصيل طالب   |
-| GET       | `/students/{student}/edit` | `edit`    | صفحة التعديل  |
-| PUT/PATCH | `/students/{student}`      | `update`  | حفظ التعديل   |
-| DELETE    | `/students/{student}`      | `destroy` | الحذف         |
+| HTTP | URL | Method | الدور |
+|---|---|---|---|
+| GET | `/students` | `index` | قائمة الطلاب |
+| GET | `/students/create` | `create` | صفحة الإضافة |
+| POST | `/students` | `store` | حفظ طالب جديد |
+| GET | `/students/{student}` | `show` | تفاصيل طالب |
+| GET | `/students/{student}/edit` | `edit` | صفحة التعديل |
+| PUT/PATCH | `/students/{student}` | `update` | حفظ التعديل |
+| DELETE | `/students/{student}` | `destroy` | الحذف |
 
 **Route Model Binding:** عندما تكتب `show(Student $student)`، Laravel يستخرج سجل الطالب من المسار عادةً؛ لو ما موجود يرجع 404. **404** غير **403**: الأول لم يُعثر على المورد، والثاني المستخدم ليس مأذوناً للعملية.
 
@@ -482,12 +482,12 @@ if ($request->hasFile('image')) {
 
 **Relationship:** وصف الارتباط بين Models. تطبيقنا يضم أربع علاقات من Student:
 
-| العلاقة         | جهة Student                    | الجهة المقابلة                              | المعنى                                                |
-| --------------- | ------------------------------ | ------------------------------------------- | ----------------------------------------------------- |
-| واحد إلى واحد   | `hasOne(Card::class)`          | Card `belongsTo(Student::class)`            | طالب عنده بطاقة واحدة                                 |
-| واحد إلى متعدد  | `hasMany(Book::class)`         | Book `belongsTo(Student::class)`            | طالب عنده كتب متعددة                                  |
-| متعدد إلى متعدد | `belongsToMany(Course::class)` | Course `belongsToMany(Student::class)`      | الطالب يسجل في دورات متعددة والدورة فيها طلاب متعددون |
-| متعدد إلى واحد  | `belongsTo(User::class)`       | User `hasMany(Student::class)` (إذا عُرّفت) | الطالب أُضيف بواسطة مستخدم                            |
+| العلاقة | جهة Student | الجهة المقابلة | المعنى |
+|---|---|---|---|
+| واحد إلى واحد | `hasOne(Card::class)` | Card `belongsTo(Student::class)` | طالب عنده بطاقة واحدة |
+| واحد إلى متعدد | `hasMany(Book::class)` | Book `belongsTo(Student::class)` | طالب عنده كتب متعددة |
+| متعدد إلى متعدد | `belongsToMany(Course::class)` | Course `belongsToMany(Student::class)` | الطالب يسجل في دورات متعددة والدورة فيها طلاب متعددون |
+| متعدد إلى واحد | `belongsTo(User::class)` | User `hasMany(Student::class)` (إذا عُرّفت) | الطالب أُضيف بواسطة مستخدم |
 
 ### 10.1 مثال من `Student.php` الذي شاركته
 
@@ -642,13 +642,13 @@ Gate::forUser($user2)->allows('update', $student);
 
 ### 12.5 `allows()` vs `authorize()` vs `@can`
 
-| الوسيلة                                | أين عادةً؟          | النتيجة                                | هل تفرض منع الطلب؟                   |
-| -------------------------------------- | ------------------- | -------------------------------------- | ------------------------------------ |
-| `Gate::allows('update', $student)`     | فحص برمجي           | `true/false`                           | لا، إلا إذا استُخدمت النتيجة لإيقافه |
-| `Gate::forUser($user)->allows(...)`    | Tinker/كود اختبارات | `true/false` لمستخدم محدد              | لا                                   |
-| `$this->authorize('update', $student)` | Controller مع Trait | يكمل عند السماح؛ استثناء/403 عند الرفض | نعم                                  |
-| `Gate::authorize(...)`                 | Controller/Service  | استثناء عند الرفض                      | نعم                                  |
-| `@can('update', $student)`             | Blade               | إظهار/إخفاء جزء من UI                  | لا يحمي طلبات HTTP مباشرةً           |
+| الوسيلة | أين عادةً؟ | النتيجة | هل تفرض منع الطلب؟ |
+|---|---|---|---|
+| `Gate::allows('update', $student)` | فحص برمجي | `true/false` | لا، إلا إذا استُخدمت النتيجة لإيقافه |
+| `Gate::forUser($user)->allows(...)` | Tinker/كود اختبارات | `true/false` لمستخدم محدد | لا |
+| `$this->authorize('update', $student)` | Controller مع Trait | يكمل عند السماح؛ استثناء/403 عند الرفض | نعم |
+| `Gate::authorize(...)` | Controller/Service | استثناء عند الرفض | نعم |
+| `@can('update', $student)` | Blade | إظهار/إخفاء جزء من UI | لا يحمي طلبات HTTP مباشرةً |
 
 ```blade
 @can('update', $student)
@@ -670,7 +670,7 @@ public function create(User $user): bool { return true; }
 
 في نسختنا كانت هذه الثلاثة متاحة لكل مستخدم مصادق عليه (عند استدعاء الـ Policy)، و`update/delete` على أساس الملكية. **تنبيه أمني:** إذا تريد كل مستخدم يشوف فقط طلابه، لازم نعدّل سياسة العرض ونطاق استعلام `index` بتصميم صريح؛ `viewAny` لا يفلتر الصفوف تلقائياً.
 
-### 12.7 Policy::before() — درس سابق مكتمل ضمن Authorization
+### 12.7 `Policy::before()` — درس سابق مكتمل ضمن Authorization
 
 **before method:** دالة اختيارية في Policy تنفّذ قبل Ability المقصودة وتسمح بحسم القرار مبكراً.
 
@@ -687,11 +687,11 @@ public function before(User $user, string $ability): ?bool
 
 **هذا الكود مثال تعليمي فقط**، وليس مثبتاً أنه موجود في الـ Policy المرفوعة؛ كما أن عمود `is_admin` غير مؤكد في قاعدة البيانات الحالية.
 
-| ناتج `before()` | ماذا يعني؟            | هل تستدعى Ability المعتادة؟                  |
-| --------------- | --------------------- | -------------------------------------------- |
-| `true`          | اسمح مباشرةً          | لا، تم اتخاذ قرار                            |
-| `false`         | ارفض مباشرةً          | لا، تم اتخاذ قرار                            |
-| `null`          | لا قرار في `before()` | نعم، يمر لقاعدة `update` أو `delete` المعنية |
+| ناتج `before()` | ماذا يعني؟ | هل تستدعى Ability المعتادة؟ |
+|---|---|---|
+| `true` | اسمح مباشرةً | لا، تم اتخاذ قرار |
+| `false` | ارفض مباشرةً | لا، تم اتخاذ قرار |
+| `null` | لا قرار في `before()` | نعم، يمر لقاعدة `update` أو `delete` المعنية |
 
 **فهم مهم جداً:** `return null` ليس معناه «مسموح» ولا «مرفوض»؛ يعني **كمّل الفحص**. وهذا بالضبط الذي وصلت لفهمه في آخر مراجعة.
 
@@ -716,7 +716,7 @@ public function before(User $user, string $ability): ?bool
 }
 ```
 
-إذا كان **المحظور يجب أن يبقى مرفوضاً حتى لو كان Admin**، فترتيب فحص `is_blocked` أولاً منطقي. لو وضعت `admin` أولاً ورجع `true`، فلن يصل إلى فحص `blocked`؛ وبالتالي المستخدم الذي يحمل الصفتين سيكون مسموحاً له. **هذا هو سيناريو المراجعة المتبقي**.
+إذا كان **المحظور يجب أن يبقى مرفوضاً حتى لو كان Admin**، فترتيب فحص `is_blocked` أولاً منطقي. لو وضعت `admin` أولاً ورجع `true`، فلن يصل إلى فحص `blocked`؛ وبالتالي المستخدم الذي يحمل الصفتين سيكون مسموحاً له. كان هذا سيناريوً تعليمياً ضمن مراجعة Authorization، والغرفة أُغلقت لاحقاً بالكامل وفق تأكيد المتعلم بتاريخ 2026-12-11.
 
 > القرار النهائي لترتيب القواعد يعتمد على متطلبات النظام. في المثال اخترنا «الحظر يتغلب على صلاحية المشرف»، ولا ننسب ذلك إلى قاعدة Laravel الافتراضية.
 
@@ -742,25 +742,24 @@ Gate::before(function (User $user, string $ability) {
 8. ظهور 403 عند غير المالك **نتيجة حماية صحيحة** إذا القاعدة هي منع غير المالك.
 
 ---
-
 ## 13. قراءة مشروع Student Management System الحالي
 
 ### 13.1 الجرد الذي تأكدنا منه من ملفات أواخر أكتوبر
 
 **المصادر:** `StudentController.php` و`Course.php` وملف نصي ضم `Student`, `Book`, `Card`, `StudentPolicy`, `web.php`. بعض الملف النصي احتوى مقطع `User.php` غير مطابق (كان من مكتبة `Psy\Readline`)، ولذلك **لا نعتمده** كمصدر لبنية `App\Models\User`.
 
-| المكوّن                    | ما الموجود في النسخة التي اطّلعنا عليها                                                         | حالة الفحص           |
-| -------------------------- | ----------------------------------------------------------------------------------------------- | -------------------- |
-| `routes/web.php`           | مسارات `/profile` و`Route::resource('students', ...)` داخل `auth`؛ dashboard بـ `auth,verified` | ✅ مراجعة نصية       |
-| `StudentController::index` | `authorize('viewAny', Student::class)` ثم `Student::with('card')->paginate(5)`                  | ✅ مراجعة نصية       |
-| `create/store`             | `authorize('create', Student::class)`, validation, رفع صورة مطلوبة، حفظ `user_id=Auth::id()`    | ✅ مراجعة نصية       |
-| `show`                     | `authorize('view', $student)`, تحميل card/books/courses/user                                    | ✅ مراجعة نصية       |
-| `edit/update`              | `authorize('update')`, تحميل courses, update للحقول، صورة اختيارية، `sync(courses)`             | ✅ مراجعة نصية       |
-| `destroy`                  | `authorize('delete')`, حذف الصورة إن وجدت ثم السجل                                              | ✅ مراجعة نصية       |
-| `Student` Model            | `fillable` مع `user_id` وأربع علاقات                                                            | ✅ مراجعة نصية       |
-| `StudentPolicy`            | viewAny/view/create=true، update/delete للمالك، restore/forceDelete=false                       | ✅ مراجعة نصية       |
-| `Course` Model             | `fillable=['name']`, `students()` belongsToMany                                                 | ✅ مراجعة نصية       |
-| `before()`                 | نوقش عملياً لكن **لم يظهر** في نسخة Policy التي اطّلعنا عليها                                   | 🟡 غير مثبت في الكود |
+| المكوّن | ما الموجود في النسخة التي اطّلعنا عليها | حالة الفحص |
+|---|---|---|
+| `routes/web.php` | مسارات `/profile` و`Route::resource('students', ...)` داخل `auth`؛ dashboard بـ `auth,verified` | ✅ مراجعة نصية |
+| `StudentController::index` | `authorize('viewAny', Student::class)` ثم `Student::with('card')->paginate(5)` | ✅ مراجعة نصية |
+| `create/store` | `authorize('create', Student::class)`, validation, رفع صورة مطلوبة، حفظ `user_id=Auth::id()` | ✅ مراجعة نصية |
+| `show` | `authorize('view', $student)`, تحميل card/books/courses/user | ✅ مراجعة نصية |
+| `edit/update` | `authorize('update')`, تحميل courses, update للحقول، صورة اختيارية، `sync(courses)` | ✅ مراجعة نصية |
+| `destroy` | `authorize('delete')`, حذف الصورة إن وجدت ثم السجل | ✅ مراجعة نصية |
+| `Student` Model | `fillable` مع `user_id` وأربع علاقات | ✅ مراجعة نصية |
+| `StudentPolicy` | viewAny/view/create=true، update/delete للمالك، restore/forceDelete=false | ✅ مراجعة نصية |
+| `Course` Model | `fillable=['name']`, `students()` belongsToMany | ✅ مراجعة نصية |
+| `before()` | نوقش عملياً لكن **لم يظهر** في نسخة Policy التي اطّلعنا عليها | 🟡 غير مثبت في الكود |
 
 > **لا تخلط** مراجعة نص الملف مع اختبار Runtime على جهازك. التوثيق أعلاه لا يثبت حالة قاعدة البيانات الآن أو نجاح migrations اليوم.
 
@@ -809,25 +808,25 @@ erDiagram
 
 ## 14. المفاهيم التي لا نخلط بينها
 
-| المفهوم الأول           | المفهوم الثاني           | الفارق الأساسي                                                      |
-| ----------------------- | ------------------------ | ------------------------------------------------------------------- |
-| `Authentication`        | `Authorization`          | من أنت؟ مقابل شنو مسموح لك تسوي؟                                    |
-| `auth` middleware       | `StudentPolicy`          | يطلب تسجيل الدخول مقابل قرار صلاحية على سجل/Ability                 |
-| `edit()`                | `update()`               | عرض فورم التعديل مقابل حفظ التعديلات                                |
-| `create()`              | `store()`                | عرض فورم الإضافة مقابل حفظ سجل جديد                                 |
-| `view()` في Controller  | `view` في Policy         | إرجاع واجهة مقابل منح صلاحية عرض سجل                                |
-| `update()` في Policy    | `$student->update()`     | قرار السماح مقابل تعديل قاعدة البيانات                              |
-| `allows()`              | `authorize()`            | يرجّع Boolean مقابل فرض القرار واستثناء عند الرفض                   |
-| `@can`                  | Controller authorization | واجهة المستخدم مقابل حماية Server                                   |
-| `GET`                   | `POST`                   | استرجاع مورد مقابل إرسال بيانات/إجراء إنشاء عادةً                   |
-| `find()`                | `findOrFail()`           | يرجع null عند الغياب مقابل استثناء يؤدي غالباً لـ 404               |
-| `hasOne`                | `hasMany`                | عنصر مرتبط واحد مقابل عناصر متعددة                                  |
-| `belongsTo`             | `belongsToMany`          | ارتباط بمالك/جهة واحدة مقابل متعدد إلى متعدد                        |
-| `with()`                | `load()`                 | Eager Load عند تنفيذ الاستعلام مقابل تحميل العلاقات على Model موجود |
-| `validate()`            | `$fillable`              | صحة المحتوى مقابل ما يُسمح بالتعبئة الجماعية                        |
-| `return null` في before | `return false`           | متابعة التحقق مقابل رفض فوري                                        |
-| SQL `DELETE`            | حذف ملف الصورة           | السجل بالـ DB يختلف عن الملف في Storage                             |
-| `migrate`               | `migrate:fresh`          | تنفيذ تغييرات معلقة مقابل إعادة بناء الجداول بشكل مدمّر             |
+| المفهوم الأول | المفهوم الثاني | الفارق الأساسي |
+|---|---|---|
+| `Authentication` | `Authorization` | من أنت؟ مقابل شنو مسموح لك تسوي؟ |
+| `auth` middleware | `StudentPolicy` | يطلب تسجيل الدخول مقابل قرار صلاحية على سجل/Ability |
+| `edit()` | `update()` | عرض فورم التعديل مقابل حفظ التعديلات |
+| `create()` | `store()` | عرض فورم الإضافة مقابل حفظ سجل جديد |
+| `view()` في Controller | `view` في Policy | إرجاع واجهة مقابل منح صلاحية عرض سجل |
+| `update()` في Policy | `$student->update()` | قرار السماح مقابل تعديل قاعدة البيانات |
+| `allows()` | `authorize()` | يرجّع Boolean مقابل فرض القرار واستثناء عند الرفض |
+| `@can` | Controller authorization | واجهة المستخدم مقابل حماية Server |
+| `GET` | `POST` | استرجاع مورد مقابل إرسال بيانات/إجراء إنشاء عادةً |
+| `find()` | `findOrFail()` | يرجع null عند الغياب مقابل استثناء يؤدي غالباً لـ 404 |
+| `hasOne` | `hasMany` | عنصر مرتبط واحد مقابل عناصر متعددة |
+| `belongsTo` | `belongsToMany` | ارتباط بمالك/جهة واحدة مقابل متعدد إلى متعدد |
+| `with()` | `load()` | Eager Load عند تنفيذ الاستعلام مقابل تحميل العلاقات على Model موجود |
+| `validate()` | `$fillable` | صحة المحتوى مقابل ما يُسمح بالتعبئة الجماعية |
+| `return null` في before | `return false` | متابعة التحقق مقابل رفض فوري |
+| SQL `DELETE` | حذف ملف الصورة | السجل بالـ DB يختلف عن الملف في Storage |
+| `migrate` | `migrate:fresh` | تنفيذ تغييرات معلقة مقابل إعادة بناء الجداول بشكل مدمّر |
 
 ---
 
@@ -846,7 +845,7 @@ erDiagram
 
 ### 15.2 خارطة تعلّم لاحقة، لا تُعدّ منجزة
 
-**بعد إغلاق `before()` ومراجعة Policies:**
+**موضوعات لاحقة في خارطة التعلم (ليست نقطة الاستئناف الحالية):**
 
 - حماية `index/show` على نحو يتفق مع سياسة خصوصية السجلات.
 - كتابة Feature Tests (`actingAs`, `assertForbidden`, `assertOk`, `assertDatabaseHas`).
@@ -862,48 +861,48 @@ erDiagram
 
 ## 16. معجم المصطلحات
 
-| المصطلح           | المعنى بالعراقي المبسط                                             |
-| ----------------- | ------------------------------------------------------------------ |
-| PHP               | لغة برمجة تنفّذ غالباً على السيرفر                                 |
-| Laravel           | إطار PHP ينظم تطبيق الويب ويعطيه أدوات جاهزة                       |
-| Framework         | إطار ينظم بناء التطبيق ويقدّم وظائف مشتركة                         |
-| MVC               | تنظيم الأدوار: Model وView وController                             |
-| Route             | ربط URL/HTTP بعملية داخل التطبيق                                   |
-| Controller        | Class ينسق معالجة الطلب ويستدعي Models ويرجع Response              |
-| Model             | Class يمثل بيانات جدول وعلاقاته من خلال Eloquent                   |
-| Blade             | نظام قوالب Views في Laravel                                        |
-| Request           | المعلومات التي أرسلها المتصفح/العميل للسيرفر                       |
-| Response          | النتيجة التي ترجع من السيرفر للعميل                                |
-| Middleware        | فلتر/خطوة في خط سير الطلب، مثل التأكد من تسجيل الدخول              |
-| Validation        | التحقق من صحة المدخلات وفق قواعد                                   |
-| Migration         | وصف قابل للتطبيق/التراجع لتغيير بنية DB                            |
-| Seeder            | أداة إدخال بيانات أولية/تجريبية (ليس مثبتاً أنك أتقنتها)           |
-| Factory           | مصنع بيانات تجريبية لنماذج Eloquent (لاحق)                         |
-| Eloquent          | ORM للتعامل مع DB عبر Models                                       |
-| ORM               | ربط الكائنات بالجداول بدل SQL المباشر لكل عملية                    |
-| `$fillable`       | قائمة الحقول المسموح بتعبئتها جماعياً عبر Eloquent                 |
-| Pivot Table       | جدول وسيط لعلاقة Many-to-Many                                      |
-| Eager Loading     | جلب العلاقات مقدماً لتجنب استعلامات إضافية متكررة                  |
-| N+1               | مشكلة استعلام رئيسي ثم استعلام إضافي لكل عنصر                      |
-| Pagination        | تقسيم النتائج إلى صفحات                                            |
-| Authentication    | التحقق من هوية المستخدم المسجّل                                    |
-| Authorization     | تقرير هل مسموح تنفيذ عملية ما                                      |
-| Policy            | Class يجمع قواعد صلاحيات Model/مورد                                |
-| Gate              | واجهة Laravel لفحص الصلاحيات                                       |
-| Ability           | اسم العملية المطلوب التحقق منها مثل `update`                       |
-| 403               | Forbidden: طلب مفهوم لكن غير مأذون                                 |
-| 404               | Not Found: المورد/المسار غير موجود                                 |
-| Trait             | طريقة لإعادة استخدام مجموعة Methods في Classes                     |
-| `null`            | غياب قيمة، وفي `before()` يعني لا قرار—أكمل التحقق                 |
-| Composer          | مدير مكتبات PHP والاعتماديات                                       |
-| Artisan           | أوامر Laravel من الـ Terminal                                      |
-| Tinker            | واجهة تفاعلية لتجربة كود Laravel على المشروع                       |
-| CSRF              | نوع هجوم يرسل طلباً دون قصد المستخدم؛ يستخدم Laravel Token للحماية |
-| Mass Assignment   | تعبئة مجموعة حقول من مصفوفة واحدة في Model                         |
-| Foreign Key       | عمود يشير إلى مفتاح سجل في جدول آخر                                |
-| Unique Constraint | قيد يمنع تكرار قيمة/مجموعة قيم                                     |
-| Redirect          | توجيه المتصفح إلى مسار جديد                                        |
-| Git               | نظام تسجيل نسخ تغييرات ملفات الكود                                 |
+| المصطلح | المعنى بالعراقي المبسط |
+|---|---|
+| PHP | لغة برمجة تنفّذ غالباً على السيرفر |
+| Laravel | إطار PHP ينظم تطبيق الويب ويعطيه أدوات جاهزة |
+| Framework | إطار ينظم بناء التطبيق ويقدّم وظائف مشتركة |
+| MVC | تنظيم الأدوار: Model وView وController |
+| Route | ربط URL/HTTP بعملية داخل التطبيق |
+| Controller | Class ينسق معالجة الطلب ويستدعي Models ويرجع Response |
+| Model | Class يمثل بيانات جدول وعلاقاته من خلال Eloquent |
+| Blade | نظام قوالب Views في Laravel |
+| Request | المعلومات التي أرسلها المتصفح/العميل للسيرفر |
+| Response | النتيجة التي ترجع من السيرفر للعميل |
+| Middleware | فلتر/خطوة في خط سير الطلب، مثل التأكد من تسجيل الدخول |
+| Validation | التحقق من صحة المدخلات وفق قواعد |
+| Migration | وصف قابل للتطبيق/التراجع لتغيير بنية DB |
+| Seeder | أداة إدخال بيانات أولية/تجريبية (ليس مثبتاً أنك أتقنتها) |
+| Factory | مصنع بيانات تجريبية لنماذج Eloquent (لاحق) |
+| Eloquent | ORM للتعامل مع DB عبر Models |
+| ORM | ربط الكائنات بالجداول بدل SQL المباشر لكل عملية |
+| `$fillable` | قائمة الحقول المسموح بتعبئتها جماعياً عبر Eloquent |
+| Pivot Table | جدول وسيط لعلاقة Many-to-Many |
+| Eager Loading | جلب العلاقات مقدماً لتجنب استعلامات إضافية متكررة |
+| N+1 | مشكلة استعلام رئيسي ثم استعلام إضافي لكل عنصر |
+| Pagination | تقسيم النتائج إلى صفحات |
+| Authentication | التحقق من هوية المستخدم المسجّل |
+| Authorization | تقرير هل مسموح تنفيذ عملية ما |
+| Policy | Class يجمع قواعد صلاحيات Model/مورد |
+| Gate | واجهة Laravel لفحص الصلاحيات |
+| Ability | اسم العملية المطلوب التحقق منها مثل `update` |
+| 403 | Forbidden: طلب مفهوم لكن غير مأذون |
+| 404 | Not Found: المورد/المسار غير موجود |
+| Trait | طريقة لإعادة استخدام مجموعة Methods في Classes |
+| `null` | غياب قيمة، وفي `before()` يعني لا قرار—أكمل التحقق |
+| Composer | مدير مكتبات PHP والاعتماديات |
+| Artisan | أوامر Laravel من الـ Terminal |
+| Tinker | واجهة تفاعلية لتجربة كود Laravel على المشروع |
+| CSRF | نوع هجوم يرسل طلباً دون قصد المستخدم؛ يستخدم Laravel Token للحماية |
+| Mass Assignment | تعبئة مجموعة حقول من مصفوفة واحدة في Model |
+| Foreign Key | عمود يشير إلى مفتاح سجل في جدول آخر |
+| Unique Constraint | قيد يمنع تكرار قيمة/مجموعة قيم |
+| Redirect | توجيه المتصفح إلى مسار جديد |
+| Git | نظام تسجيل نسخ تغييرات ملفات الكود |
 
 ---
 
@@ -920,95 +919,76 @@ erDiagram
 - [PHP Manual](https://www.php.net/manual/en/)
 - [PHP PDO](https://www.php.net/manual/en/book.pdo.php)
 
-## **طريقة استخدام المرجع:** ابحث بالكلمة `Ctrl+F` داخل VS Code، ثم راجع المثال والمقارنة في الفصل، ثم طبّق وأجب عن أسئلة `question-bank.md`. بعد إتمام أي درس سجل النتيجة في `progress.md`.
+**طريقة استخدام المرجع:** ابحث بالكلمة `Ctrl+F` داخل VS Code، ثم راجع المثال والمقارنة في الفصل، ثم طبّق وأجب عن أسئلة `question-bank.md`. بعد إتمام أي درس سجل النتيجة في `progress.md`.
+
+
+## 2026-12-11 — استئناف ومطابقة سجل التعلم مع GitHub
+
+- طلب المستخدم مراجعة ملفات المنهج والتقدم والتاريخ وتحديثها حتى آخر نقطة وصلنا إليها.
+- تمت مطابقة `CURRICULUM.md` و`progress.md` و`session-log.md` و`OUR-LEARNING-HISTORY.md`.
+- أُجريت مراجعة تذكيرية قصيرة لـ Service Providers (وظيفة المزود، `register()`، `boot()`، `bind()`، `singleton()`). لم يحصل اختبار أو تطبيق مستقل، لذلك لم نعلن إتقان الفصل.
+- تبيّن أن المشروع يحتوي فعلاً على `StudentCreated` وListeners وNotification؛ لكن لا نساوي بين وجود الكود وبين دراسة المفهوم، لذا لم نضع علامة إنجاز على Events & Listeners.
+- نقطة الاستئناف المعتمدة بقيت `StudentPolicy::before()`، تحديداً ترتيب `is_admin` و`is_blocked`، ثم أسئلة التحقق والتطبيق العملي.
+- Automated Testing مستبعد من الشرح وفق طلب المستخدم، ولا يُعاد فتحه.
+- **القرار:** لم تتغير حالات الفصول؛ هذه الجلسة توثيق ومطابقة للمسار، وليست إغلاقاً لدرس جديد.
+
+
+---
 
 ## 18. تصحيح حالة التعلم ونقطة الاستئناف — 2026-12-11
 
-هذا التحديث يعتمد على تأكيدات المتعلم الأحدث، ويصحح أي معلومات تاريخية قديمة تتعارض معها.
+هذا التحديث هو المرجع الأحدث لحالة الغرف التعليمية، ويصحح أي عبارات أقدم في السجل تصف Authorization أو `Policy::before()` بأنها غير مكتملة.
 
-### 18.1 حالة الغرف التعليمية
+### 18.1 خريطة الغرف المعتمدة
 
-| الغرفة | الموضوع                                        | الحالة المعتمدة           |
-| -----: | ---------------------------------------------- | ------------------------- |
-|  01–11 | PHP، MySQL، PDO، أساسيات Laravel وبناء المشروع | ✅ مكتملة                 |
-|     12 | Authorization — Policies / Gates               | ✅ مكتملة بالكامل         |
-|     13 | File Storage                                   | ✅ مكتملة                 |
-|     14 | Query Builder                                  | 📘 تذكير ومراجعة          |
-|     15 | Automated Testing                              | ⏭️ متجاوزة بطلب المتعلم   |
-|     16 | API & JSON                                     | ⬜ لم نبدأ                |
-|     17 | Service Container & Dependency Injection       | ⬜ لم نبدأ كغرفة متكاملة  |
-|     18 | Events & Listeners                             | ⬜ لم ندرسها كغرفة مستقلة |
-|     19 | Jobs & Queues                                  | ⬜ لم نبدأ                |
-|     20 | Notifications & Mail                           | ⬜ لم نبدأ                |
+| الغرفة | الموضوع | الحالة |
+|---:|---|---|
+| 01–11 | PHP، MySQL، PDO، أساسيات Laravel وبناء المشروع | ✅ مكتملة |
+| 12 | Authorization — Policies / Gates | ✅ مكتملة بالكامل |
+| 13 | File Storage | ✅ مكتملة |
+| 14 | Query Builder | 📘 تذكير ومراجعة |
+| 15 | Automated Testing | ⏭️ متجاوزة بطلب المتعلم |
+| 16 | API & JSON | ⬜ لم نبدأ |
+| 17 | Service Container & Dependency Injection | ⬜ لم نبدأ كغرفة متكاملة |
+| 18 | Events & Listeners | ⬜ لم ندرسها كغرفة مستقلة |
+| 19 | Jobs & Queues | ⬜ لم نبدأ |
+| 20 | Notifications & Mail | ⬜ لم نبدأ |
 
 ### 18.2 تصحيح Authorization
 
-أكد المتعلم أن الغرفة 12 Authorization مكتملة بالكامل.
+أكد المتعلم أن الغرفة 12 Authorization مكتملة بالكامل. لا توجد نقطة متبقية في `Policy::before()`، ولا نعيد فتح الغرفة. أي إشارة أقدم في هذا الملف إلى أن `before()` هو الدرس الأخير أو نقطة التوقف الحالية تُقرأ كسجل تاريخي سابق فقط.
 
-بالتالي:
+### 18.3 Query Builder — نقطة الاستئناف
 
-- لا توجد نقطة متبقية في `Policy::before()`.
-- لا نعيد أسئلة أو تطبيقات الغرفة باعتبارها غير مكتملة.
-- لا نعتمد السجلات القديمة التي تصف `Policy::before()` بأنه نقطة التوقف الحالية.
+الغرفة 14 تحتاج تذكيراً ومراجعة للمعلومات السابقة، لا إعادة الدرس من الصفر مباشرةً. نبدأ باسترجاع المعرفة من خلال سؤال أو مثال قصير، ثم نحدد النواقص ونراجعها قبل الانتقال.
 
-### 18.3 الغرفة 14 — Query Builder
+### 18.4 Automated Testing
 
-هذه الغرفة تحتاج تذكيراً ومراجعة للمعلومات السابقة.
+الغرفة 15 متجاوزة بطلب المتعلم. لا نعيد فتحها كغرفة تعليمية، ووجود اختبارات في المستودع أو تشغيلها لا يغيّر هذا القرار.
 
-لا نعيد الدرس من الصفر مباشرةً؛ نبدأ باسترجاع المعرفة من خلال سؤال أو مثال عملي، ثم نحدد ما يحتاج إلى مراجعة.
+### 18.5 Service Container & Dependency Injection
 
-### 18.4 الغرفة 15 — Automated Testing
+الغرفة 17 لم تبدأ كغرفة تعليمية متكاملة. حصلت مراجعة قصيرة لـ Service Providers بتاريخ 2026-12-11 بنتيجة 9/10، لكنها لا تثبت إكمال الغرفة أو إتقان تطبيقاتها.
 
-تم تجاوز هذه الغرفة بطلب المتعلم.
+المفاهيم التي ما زالت تحتاج دراسة وتطبيقاً: Service Container، Dependency Injection، Service Providers، `register()`، `boot()`، `bind()`، `singleton())، وربط Interface بالـ Implementation.
 
-وجود اختبارات في المستودع أو تشغيل `php artisan test` لا يعني أن علينا إعادة تدريس الموضوع.
+### 18.6 Events & Listeners
 
-### 18.5 الغرفة 17 — Service Container & Dependency Injection
+لم تُدرس الغرفة 18 كغرفة مستقلة. وجود `StudentCreated` وListeners وNotification في المشروع لا يُعد دليلاً على إتقان المفاهيم.
 
-لم تبدأ كغرفة تعليمية متكاملة.
+### 18.7 الغرف المتبقية
 
-حصلت مراجعة قصيرة لمفهوم Service Providers بتاريخ 2026-12-11، وكانت نتيجة الاختبار 9/10.
+- الغرفة 16 — API & JSON: لم تبدأ.
+- الغرفة 19 — Jobs & Queues: لم تبدأ.
+- الغرفة 20 — Notifications & Mail: لم تبدأ.
 
-هذه المراجعة لا تعني إكمال الغرفة.
+### 18.8 قواعد الاستمرار
 
-المفاهيم التي تحتاج دراسة وتطبيقاً:
+1. لا نعيد الغرف المكتملة.
+2. لا نعيد فتح Automated Testing.
+3. وجود كود في المشروع لا يثبت وحده إتقان المفهوم.
+4. المراجعة النظرية القصيرة لا تعني إكمال غرفة تعليمية.
+5. يكتب المتعلم التطبيق بنفسه، ثم نراجع الكود ونختبر الفهم.
+6. كل غرفة جديدة تشمل المفهوم وسبب استخدامه ومكوناته وعلاقته بما سبق، ثم تطبيقاً عملياً وأسئلة وتقييماً.
 
-- Service Container.
-- Dependency Injection.
-- Service Providers.
-- `register()` و`boot()`.
-- `bind()` و`singleton()`.
-- ربط Interface بالـ Implementation.
-
-### 18.6 الغرفة 18 — Events & Listeners
-
-توجد تطبيقات في المشروع مثل:
-
-- `StudentCreated`
-- `LogStudentCreation`
-- `NotifyAdmin`
-
-لكن لم ندرس Events & Listeners كغرفة مستقلة، ولا نعتبر وجود الكود دليلاً على الإتقان.
-
-### 18.7 الغرف 16 و19 و20
-
-- API & JSON: لم نبدأ.
-- Jobs & Queues: لم نبدأ.
-- Notifications & Mail: لم ننجز دراسة أو تطبيقاً تعليمياً.
-
-### 18.8 نقطة الاستئناف المعتمدة
-
-**الغرفة 14 — Query Builder: تذكير ومراجعة.**
-
-بعد إتمام المراجعة ننتقل إلى الغرفة 16 API & JSON، حسب ترتيب المنهج.
-
-### 18.9 قواعد الاستمرار
-
-1. عدم إعادة الغرف المكتملة.
-2. عدم فتح Automated Testing مجدداً.
-3. عدم اعتبار وجود كود في المشروع دليلاً على إتقان المفهوم.
-4. المستخدم يكتب التطبيق بنفسه، ثم تتم مراجعة الكود.
-5. كل غرفة جديدة تبدأ بتعريف المفهوم وسبب استخدامه ومكوناته وعلاقته بما سبق.
-6. لا ننتقل قبل التحقق من فهم المفاهيم والتطبيق العملي.
-
-**ملاحظة توثيقية:** هذا التحديث يصحح حالة التعلم المعتمدة، ولا يعني أن كل الملفات البرمجية في المشروع قد عُدّلت أو أن جميع التطبيقات المذكورة أُعيد تنفيذها.
+**نقطة الاستئناف الرسمية: الغرفة 14 — Query Builder: تذكير ومراجعة.**
