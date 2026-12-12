@@ -10,3 +10,6 @@ Route::get('/user', function (Request $request) {
 
 Route::middleware(['auth:sanctum', 'not.blocked'])
     ->get('/students', [StudentController::class, 'index']);
+
+Route::middleware(['auth:sanctum', 'not.blocked'])
+    ->get('/students/{student}', [StudentController::class, 'show']);
