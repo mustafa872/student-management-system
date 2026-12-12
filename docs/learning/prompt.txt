@@ -45,4 +45,4 @@ Light split hero: big headline with one italic serif word on the left, a chat ca
 Cleaning hero, before/after: one kitchen photo, the messy half laid over the spotless half. A round handle wipes it away left→right with clip-path inset, then glides back to a 50/50 split. Tailwind.
 Pricing hero: a Monthly / Yearly pill toggle. The knob slides and every plan price rolls up to its yearly price in a 1.1em mask, a −20% badge pops. One 4s CSS loop.
 
-"1|5ea7I50OzqzECx6bYhodYpMQTqrit0YDDkShaBtb12bd9b5f"
+"1|hy"
