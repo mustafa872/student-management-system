@@ -80,7 +80,6 @@
 - **نقطة الاستئناف:** ...
 - **الملفات المحدّثة:** `MASTER-REFERENCE.md`, `progress.md`, ...
 
-
 ### 2026-12-12 — الغرفة 16: API & JSON (التطبيق العملي — مستمر)
 
 - **المفاهيم النظرية التي شُرحت:** معنى API وJSON، الفرق بين Web Application وAPI، HTTP Request/Response، Methods (GET/POST/PUT/PATCH/DELETE)، Status Codes، وEndpoint.
@@ -94,3 +93,12 @@
 - **الخطوة التشخيصية التالية:** التأكد من وجود وتفعيل Header `Accept: application/json` في Postman، ثم فحص إعداد Authorization ونتيجة الاستجابة/سجل الطلب قبل تغيير كود Laravel. لا يرسل المتعلم Token أو Cookies أو Session values إلى المحادثة.
 - **قرار الإغلاق:** 🟡 الغرفة 16 مستمرة؛ الشرح النظري أُنجز والتطبيق العملي قيد الاختبار. لم يُعتمد نجاح أول Endpoint بعد.
 - **نقطة الاستئناف:** متابعة تشخيص استجابة `GET /api/students` حتى تظهر JSON فعلية، ثم شرح بنية Pagination Response والانتقال إلى Endpoint التالي.
+
+### 2026-12-13 — الغرفة 16: عرض طالب واحد
+
+- أضفت: `GET /api/students/{student}` ودالة `show`.
+- تعلمت: Route Model Binding و`authorize` والفرق بين 403 و404.
+- الاختبار: طالب 8 رجع 200، وطالب 999 رجع 404.
+- الأسئلة: 9/10.
+- ملاحظة مفتوحة: قانون `view` يسمح لكل مستخدم يشوف أي طالب.
+- الخطوة التالية: إضافة طالب (POST).
