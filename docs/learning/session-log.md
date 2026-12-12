@@ -79,3 +79,18 @@
 - **قرار الإغلاق:** ✅ أُتقن / 🟡 يستمر / 📘 مراجعة.
 - **نقطة الاستئناف:** ...
 - **الملفات المحدّثة:** `MASTER-REFERENCE.md`, `progress.md`, ...
+
+
+### 2026-12-12 — الغرفة 16: API & JSON (التطبيق العملي — مستمر)
+
+- **المفاهيم النظرية التي شُرحت:** معنى API وJSON، الفرق بين Web Application وAPI، HTTP Request/Response، Methods (GET/POST/PUT/PATCH/DELETE)، Status Codes، وEndpoint.
+- **أدوات ومصطلحات جديدة:** تم شرح Postman بوصفه أداة خارجية لإرسال HTTP Requests وفحص Responses، وشرح Request وHeaders وBearer Token وStatus Code.
+- **إعداد Laravel API:** نفّذ المتعلم `php artisan install:api`؛ تم تثبيت Laravel Sanctum وإنشاء `routes/api.php)، ثم ربط ملف API routes يدوياً في `bootstrap/app.php`.
+- **المصادقة:** أُضيف `HasApiTokens` إلى User model بعد إزالة تكرار Traits، ونُفّذ Migration الخاص بجدول `personal_access_tokens` بنجاح.
+- **Endpoint الجاري:** `GET /api/students` محمي بـ `auth:sanctum` و`not.blocked`، ويستخدم `Api\\StudentController@index` لجلب سجلات المستخدم الحالي بصيغة JSON مع Pagination، مع فحص `viewAny`.
+- **Token:** تم إنشاء Personal Access Token عبر Tinker بنجاح. لم تُسجل قيمة التوكن في هذا الملف حفاظاً على السرية.
+- **اختبار Postman:** ثُبّت Postman وتعرّف المتعلم على إنشاء HTTP Request واختيار GET. بعد إعداد Bearer Token ظهر Status Code بقيمة `200`، لكن محتوى Body الذي أرسله المتعلم كان صفحة تسجيل الدخول HTML، وليس JSON الخاص بالطلاب.
+- **التشخيص:** لا نعدّ Endpoint ناجحاً بعد؛ ظهور HTML لصفحة تسجيل الدخول يشير إلى أن الطلب لا يزال يسلك مسار إعادة التوجيه/تسجيل الدخول أو أن إعدادات الطلب تحتاج فحصاً. قيمة 200 قد تكون نتيجة اتباع Postman لإعادة توجيه انتهت بصفحة تسجيل الدخول، لذلك لا تكفي وحدها لإثبات نجاح API.
+- **الخطوة التشخيصية التالية:** التأكد من وجود وتفعيل Header `Accept: application/json` في Postman، ثم فحص إعداد Authorization ونتيجة الاستجابة/سجل الطلب قبل تغيير كود Laravel. لا يرسل المتعلم Token أو Cookies أو Session values إلى المحادثة.
+- **قرار الإغلاق:** 🟡 الغرفة 16 مستمرة؛ الشرح النظري أُنجز والتطبيق العملي قيد الاختبار. لم يُعتمد نجاح أول Endpoint بعد.
+- **نقطة الاستئناف:** متابعة تشخيص استجابة `GET /api/students` حتى تظهر JSON فعلية، ثم شرح بنية Pagination Response والانتقال إلى Endpoint التالي.
