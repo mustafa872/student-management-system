@@ -44,4 +44,5 @@ Color picker hero: a photo sneaker on a studio pedestal. Every second the swatch
 Light split hero: big headline with one italic serif word on the left, a chat card on the right where the AI reply types out line by line with a blinking caret. HTML + Tailwind.
 Cleaning hero, before/after: one kitchen photo, the messy half laid over the spotless half. A round handle wipes it away left→right with clip-path inset, then glides back to a 50/50 split. Tailwind.
 Pricing hero: a Monthly / Yearly pill toggle. The knob slides and every plan price rolls up to its yearly price in a 1.1em mask, a −20% badge pops. One 4s CSS loop.
-jhj
+
+"1|5ea7I50OzqzECx6bYhodYpMQTqrit0YDDkShaBtb12bd9b5f"
