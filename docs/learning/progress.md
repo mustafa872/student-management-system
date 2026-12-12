@@ -13,7 +13,7 @@
 | 13 | File Storage | ✅ مكتملة |
 | 14 | Query Builder | ✅ مكتملة بتاريخ 2026-12-12 |
 | 15 | Automated Testing | ⏭️ متجاوزة بطلب المستخدم — لا نعيد فتحها |
-| 16 | API & JSON | ⬜ لم نبدأ |
+| 16 | API & JSON | 🟡 الشرح النظري مكتمل؛ التطبيق العملي مستمر واختبار أول Endpoint غير محسوم |
 | 17 | Service Container & Dependency Injection | ⬜ لم نبدأ كغرفة تعليمية متكاملة |
 | 18 | Events & Listeners | ⬜ لم ندرسها كغرفة مستقلة |
 | 19 | Jobs & Queues | ⬜ لم نبدأ |
@@ -134,7 +134,7 @@
 
 | التاريخ | الموضوع | التطبيق المستقل | نتيجة المراجعة | الحالة | الملفات المحدثة |
 |---|---|---|---|---|---|
-| — | — | — | — | — | — |
+| 2026-12-12 | API & JSON — إعداد Sanctum واختبار أول Endpoint | إنشاء API routes وToken وتجهيز Postman؛ استجابة HTML تحتاج تشخيصاً | لم يُحسم بعد | 🟡 جاري | `session-log.md`, `progress.md` |
 
 
 ## تحديث جلسة 2026-12-11 — تصحيح الحالة المعتمدة
@@ -144,11 +144,11 @@
 - الغرفة 13 File Storage مكتملة.
 - الغرفة 14 Query Builder: تذكير ومراجعة قبل الانتقال.
 - الغرفة 15 Automated Testing متجاوزة بطلب المستخدم.
-- الغرفة 16 API & JSON لم تبدأ.
+- الغرفة 16 API & JSON: الشرح النظري مكتمل، والتطبيق العملي مستمر؛ أول Endpoint لم يُعتمد نجاحه بعد.
 - الغرفة 17 Service Container & Dependency Injection لم تبدأ كغرفة تعليمية متكاملة.
 - الغرفة 18 Events & Listeners لم تُدرس كغرفة مستقلة، رغم وجود تطبيقات منها في المشروع.
 - الغرفتان 19 Jobs & Queues و20 Notifications & Mail لم تبدآ.
-- **نقطة الاستئناف الرسمية: الغرفة 14 — Query Builder: تذكير ومراجعة.**
+- **نقطة الاستئناف الرسمية: الغرفة 16 — API & JSON؛ التطبيق العملي مستمر بعد شرح النظرية.**
 
 
 ## جلسة 2026-12-12 — إغلاق الغرفة 14: Query Builder
@@ -159,3 +159,17 @@
 - الاختبار الختامي: **6/6**.
 - الغرفة 15 Automated Testing: متجاوزة بطلب المتعلم ولا تُفتح مجدداً.
 - **الخطوة التالية: الغرفة 16 — API & JSON (لم تبدأ بعد).**
+
+
+## تحديث جلسة 2026-12-12 — الغرفة 16: API & JSON
+
+- تم شرح API وJSON، HTTP Request/Response، HTTP Methods، Status Codes، وEndpoint.
+- ثُبّت Postman للمرة الأولى، وتم شرح وظيفته ومصطلحات Request وHeaders وBearer Token وResponse.
+- نفّذ المتعلم `php artisan install:api` وثُبّت Laravel Sanctum، وأنشأ `routes/api.php` وربطه في `bootstrap/app.php`.
+- أُضيف Trait `HasApiTokens` إلى User model، ونُفّذ Migration الخاص بـ `personal_access_tokens` بنجاح.
+- أُنشئ Personal Access Token عبر Tinker بنجاح؛ لا تُحفظ قيمة Token في ملفات التعلم.
+- تم إعداد `GET /api/students` مع `auth:sanctum` و`not.blocked`، ويُفترض أن يرجع طلاب المستخدم الحالي بصيغة JSON مع Pagination.
+- في Postman، بعد اختيار GET وإعداد Bearer Token، ظهرت حالة `200` لكن Body كان صفحة تسجيل الدخول HTML. هذا لا يثبت نجاح Endpoint؛ قد يكون Postman اتبع Redirect من مسار المصادقة وانتهى إلى صفحة Login.
+- **الحالة:** 🟡 الغرفة 16 جارية. الشرح النظري مكتمل والتطبيق العملي قيد التشخيص.
+- **الخطوة التالية:** التأكد من تفعيل `Accept: application/json` في Headers، ثم التحقق من إعداد Authorization والاستجابة الفعلية. لا نغير كود Laravel قبل معرفة نتيجة هذا الفحص.
+- لا تُرسل Tokens أو Cookies أو Session secrets إلى المحادثة.
