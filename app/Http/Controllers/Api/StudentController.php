@@ -25,4 +25,13 @@ class StudentController extends Controller
             'data' => $students,
         ], 200);
     }
+    public function show(Student $student)
+    {
+        $this->authorize('view', $student);
+
+        return response()->json([
+            'message' => 'Student retrieved successfully',
+            'data' => $student,
+        ], 200);
+    }
 }
