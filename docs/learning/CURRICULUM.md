@@ -88,7 +88,7 @@ Container/Services، Jobs/Queues، Events، Cache، Scheduling، نشر ومرا
 
 ## نقطة التوقف الحالية
 
-**الغرفة 16 — API & JSON: لم تبدأ؛ الغرفة 14 Query Builder مكتملة بتاريخ 2026-12-12.**
+**الغرفة 16 — API & JSON: جارية؛ كمل عرض القائمة وعرض طالب واحد وإضافة طالب، والباقي التعديل والمسح.**
 
 الغرفة 12 Authorization مكتملة بالكامل، والغرفة 13 File Storage مكتملة. الغرفة 15 Automated Testing متجاوزة بطلب المستخدم ولا نعيد فتحها. بعد إتمام مراجعة Query Builder ننتقل إلى الغرفة 16 API & JSON.
 
@@ -103,7 +103,7 @@ Container/Services، Jobs/Queues، Events، Cache، Scheduling، نشر ومرا
 | 13 | File Storage | ✅ مكتملة |
 | 14 | Query Builder | ✅ مكتملة بتاريخ 2026-12-12 |
 | 15 | Automated Testing | ⏭️ متجاوزة بطلب المستخدم — لا نعيد فتحها |
-| 16 | API & JSON | ⬜ لم نبدأ |
+| 16 | API & JSON | 🟡 كمل عرض القائمة وعرض طالب واحد وإضافة طالب؛ الباقي التعديل والمسح |
 | 17 | Service Container & Dependency Injection | ⬜ لم نبدأ كغرفة تعليمية متكاملة |
 | 18 | Events & Listeners | ⬜ لم ندرسها كغرفة مستقلة |
 | 19 | Jobs & Queues | ⬜ لم نبدأ |
@@ -138,7 +138,7 @@ Container/Services، Jobs/Queues، Events، Cache، Scheduling، نشر ومرا
 - الغرفة 13 File Storage مكتملة.
 - الغرفة 14 Query Builder تحتاج تذكيراً ومراجعة للمعلومات السابقة، لا إعادة الدرس من الصفر مباشرةً.
 - الغرفة 15 Automated Testing متجاوزة بطلب المتعلم، ولا نعيد فتحها.
-- الغرفة 16 API & JSON لم تبدأ.
+- الغرفة 16 API & JSON لم تبدأ (بتاريخ 2026-12-11).
 - الغرفة 17 Service Container & Dependency Injection لم تبدأ كغرفة تعليمية متكاملة. حصلت مراجعة قصيرة لـ Service Providers بنتيجة 9/10، لكنها لا تعني إكمال الغرفة أو إتقان تطبيقاتها. ما زال مطلوباً تناول Service Container وDependency Injection وService Providers و`register()` و`boot()` و`bind()` و`singleton()` وربط Interface بالـ Implementation.
 - الغرفة 18 Events & Listeners لم تُدرس كغرفة مستقلة؛ وجود `StudentCreated` وListeners وNotification في المستودع لا يثبت إتقانها.
 - الغرفتان 19 Jobs & Queues و20 Notifications & Mail لم تبدآ كغرفتين تعليميتين.
