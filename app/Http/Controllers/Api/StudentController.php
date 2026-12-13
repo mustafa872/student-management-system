@@ -5,6 +5,10 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Student;
 use Illuminate\Http\Request;
+use App\Events\StudentCreated;
+use App\Http\Requests\StoreStudentRequest;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class StudentController extends Controller
 {
@@ -33,5 +37,41 @@ class StudentController extends Controller
             'message' => 'Student retrieved successfully',
             'data' => $student,
         ], 200);
+    }
+
+    public function store(StoreStudentRequest $request)
+    {
+        // التدقيق
+        $validated = $request->validated();
+
+        // حفظ الصورة
+        $path = $request->file('image')->store('students', 'public');
+
+        try {
+            // حفظ الطالب ومواده
+            $student = DB::transaction(function () use ($request, $validated, $path) {
+                $student = Student::create([
+                    ...$validated,
+                    'image' => $path,
+                    'user_id' => $request->user()->id,
+                ]);
+                $student->courses()->sync($validated['courses'] ?? []);
+
+                return $student;
+            });
+        } catch (\Throwable $exception) {
+            // إذا فشل الحفظ، امسح الصورة
+            Storage::disk('public')->delete($path);
+            throw $exception;
+        }
+
+        // أعلن إن طالب انضاف
+        StudentCreated::dispatch($student);
+
+        // وصل الاستلام
+        return response()->json([
+            'message' => 'Student created successfully',
+            'data' => $student,
+        ], 201);
     }
 }

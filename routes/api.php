@@ -13,3 +13,6 @@ Route::middleware(['auth:sanctum', 'not.blocked'])
 
 Route::middleware(['auth:sanctum', 'not.blocked'])
     ->get('/students/{student}', [StudentController::class, 'show']);
+
+Route::middleware(['auth:sanctum', 'not.blocked'])
+    ->post('/students', [StudentController::class, 'store']);
