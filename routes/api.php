@@ -16,3 +16,7 @@ Route::middleware(['auth:sanctum', 'not.blocked'])
 
 Route::middleware(['auth:sanctum', 'not.blocked'])
     ->post('/students', [StudentController::class, 'store']);
+
+
+Route::middleware(['auth:sanctum', 'not.blocked'])
+    ->put('/students/{student}', [StudentController::class, 'update']);
