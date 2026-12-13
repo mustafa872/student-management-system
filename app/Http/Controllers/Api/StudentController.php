@@ -9,6 +9,7 @@ use App\Events\StudentCreated;
 use App\Http\Requests\StoreStudentRequest;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use App\Http\Requests\UpdateStudentRequest;
 
 class StudentController extends Controller
 {
@@ -73,5 +74,47 @@ class StudentController extends Controller
             'message' => 'Student created successfully',
             'data' => $student,
         ], 201);
+    }
+
+    public function update(UpdateStudentRequest $request, Student $student)
+    {
+        // التدقيق
+        $validated = $request->validated();
+        unset($validated['image']);
+
+        $oldImage = $student->image;
+        $newPath = null;
+
+        // إذا أكو صورة جديدة احفظها
+        if ($request->hasFile('image')) {
+            $newPath = $request->file('image')->store('students', 'public');
+            $validated['image'] = $newPath;
+        }
+
+        try {
+            DB::transaction(function () use ($validated, $student) {
+                $student->update($validated);
+
+                // غير المواد بس إذا انرسلت
+                if (isset($validated['courses'])) {
+                    $student->courses()->sync($validated['courses']);
+                }
+            });
+        } catch (\Throwable $exception) {
+            if ($newPath) {
+                Storage::disk('public')->delete($newPath);
+            }
+            throw $exception;
+        }
+
+        // امسح الصورة القديمة بعد النجاح
+        if ($newPath && $oldImage) {
+            Storage::disk('public')->delete($oldImage);
+        }
+
+        return response()->json([
+            'message' => 'Student updated successfully',
+            'data' => $student,
+        ], 200);
     }
 }
